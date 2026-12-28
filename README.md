@@ -15,22 +15,21 @@ Still on Windows? Read [docs/before-you-wipe.md](docs/before-you-wipe.md) first.
 
 ## Install
 
-On the new system, open the terminal from inside the desktop and run:
+On the new system, open the terminal and run this one line:
 
 ```bash
-sudo apt update && sudo apt install -y git
-git clone https://github.com/SharifdotG/dotfiles-linux.git ~/dotfiles-linux
-cd ~/dotfiles-linux
-./install.sh --dry-run   # look first
-./install.sh
+bash -c "$(wget -qO- https://raw.githubusercontent.com/SharifdotG/dotfiles-linux/main/setup.sh)"
 ```
 
-Restart when it finishes. Keep the folder where it is, because your config files link to it.
+It downloads this repo to `~/dotfiles-linux` and sets everything up. It asks for your password, whether to remove the snaps, your git name and email, and a finger for the fingerprint reader. Restart when it finishes.
 
-Every step can be run again safely, alone or together:
+If it stops halfway, run the same line again; finished work is skipped. Keep the folder where it is, because your config files link to it.
+
+To see what would change first, or to run only some steps:
 
 ```bash
-./install.sh debloat
+cd ~/dotfiles-linux
+./install.sh --dry-run
 ./install.sh link desktop
 ```
 
