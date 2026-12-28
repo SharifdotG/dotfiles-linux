@@ -44,7 +44,7 @@ Every step can be run again safely, alone or together:
 | `link` | Links the config files, asks for your git name and email, makes zsh the default shell, installs VS Code extensions |
 | `desktop` | Light theme, blue accent, dock favourites, Ptyxis in Catppuccin Latte |
 | `laptop` | Firmware check, fingerprint login, 80% battery charge limit |
-| `ai` | Claude Code, [agent skills](lists/skills.txt) and MCP servers for Claude Code, plus your private ones |
+| `ai` | Claude Code, [agent skills](lists/skills.txt) and the Context7 MCP server |
 
 ## Change things
 
@@ -74,19 +74,34 @@ CPP_STD=c++20 cprun a.cpp        # another C++ version
 
 The Run button in VS Code (Ctrl+Alt+N) uses it too. It prints the run time, allows deep recursion like most judges, and keeps the built programs in `~/.cache/cprun` instead of next to your code.
 
-## Private skills and MCP servers
+## MCP servers
 
-MCP servers that need no key are in the repo: [Claude Code](lists/claude-mcp.json), [VS Code](home/.config/Code%20-%20Insiders/User/mcp.json) and [Antigravity](seed/.gemini/config/mcp_config.json). VS Code asks for the Context7 and Tavily keys the first time. Pen registers its own server when it starts.
+These are set up for you:
 
-Anything with a key, and skills that aren't published anywhere, go in `~/dotfiles-private`, which never touches this repo:
-
-| In `~/dotfiles-private` | What the `ai` step does with it |
+| App | Servers |
 | --- | --- |
-| `skills/<name>/SKILL.md` | Installs each skill for Claude Code, Antigravity, OpenCode and Copilot |
-| `claude-mcp.json` | Adds the servers in `{"mcpServers": {...}}` to Claude Code |
-| `antigravity-mcp.json` | Merges the same kind of list into Antigravity |
+| Claude Code | Context7, plus OpenSEO through its plugin |
+| [VS Code](home/.config/Code%20-%20Insiders/User/mcp.json) | GitHub, Figma, Context7, Playwright, Repomix, Tavily, MCP Compass, Memory, Sequential Thinking |
+| [Antigravity](seed/.gemini/config/mcp_config.json) | Context7, Figma, OpenSEO, Angular, Unstructured |
 
-Put the folder in place, then run `./install.sh ai`.
+VS Code asks for the Context7 and Tavily keys the first time. Pen should register its own server when it starts.
+
+These need your own key or account, so connect them by hand:
+
+| Server | Used in | Runs with | Needs |
+| --- | --- | --- | --- |
+| Google Search Console | Claude Code, Claude Desktop | `uvx mcp-search-console` | `GSC_OAUTH_CLIENT_SECRETS_FILE`, a Google OAuth client file |
+| Bing Webmaster | Claude Code | `uvx mcp-server-bwt` | `BING_WEBMASTER_API_KEY` |
+| Plane | Claude Desktop, Antigravity | `uvx plane-mcp-server stdio` | `PLANE_API_KEY`, `PLANE_WORKSPACE_SLUG`, `PLANE_BASE_URL` |
+| Google Stitch | Antigravity | `https://stitch.googleapis.com/mcp` | `X-Goog-Api-Key` header |
+| BSS Visual Editor, one per store | Claude Code, Antigravity | the store's own address | `Authorization` header |
+
+To add one to Claude Code:
+
+```bash
+claude mcp add --env BING_WEBMASTER_API_KEY=your-key --scope user bing-webmaster -- uvx mcp-server-bwt
+claude mcp add --scope user --transport http my-store https://store.example/mcp --header "Authorization: Bearer your-token"
+```
 
 ## Keep it up to date
 

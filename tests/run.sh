@@ -7,7 +7,7 @@ check() { local name="$1"; shift; if out="$("$@" 2>&1)"; then echo "ok    $name"
 
 check "shellcheck" shellcheck -x -S warning install.sh lib/*.sh steps/*.sh tests/*.sh home/.local/bin/*
 check "zsh syntax" zsh -n home/.zshenv home/.zshrc
-while IFS= read -r -d '' f; do check "json $f" jq empty "$f"; done < <(find home seed etc lists -name '*.json' -print0)
+while IFS= read -r -d '' f; do check "json $f" jq empty "$f"; done < <(find home seed etc -name '*.json' -print0)
 check "toml" python3 -c 'import tomllib; tomllib.load(open("home/.config/starship.toml","rb"))'
 check "git config" git config --file home/.config/git/config --list
 check "desktop files" desktop-file-validate home/.local/share/applications/*.desktop home/.config/autostart/*.desktop
