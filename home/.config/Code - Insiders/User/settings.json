@@ -1,0 +1,208 @@
+{
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/.nx/**": true,
+    "**/dist/**": true,
+    "**/.angular/**": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/.nx": true
+  },
+  "search.followSymlinks": false,
+  "typescript.tsserver.maxTsServerMemory": 3072,
+  "typescript.disableAutomaticTypeAcquisition": true,
+  "telemetry.telemetryLevel": "off",
+  "editor.fontFamily": "'CaskaydiaCove NF', 'CaskaydiaCove Nerd Font', 'Cascadia Mono', monospace",
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 500,
+  "C_Cpp.clang_format_fallbackStyle": "{BasedOnStyle: LLVM, IndentWidth: 4, TabWidth: 4}",
+  "code-runner.runInTerminal": true,
+  "redhat.telemetry.enabled": false,
+  "extensions.ignoreRecommendations": true,
+  "editor.linkedEditing": true,
+  "explorer.confirmDragAndDrop": false,
+  "explorer.compactFolders": false,
+  "git.enableSmartCommit": true,
+  "terminal.integrated.suggest.enabled": true,
+  "terminal.integrated.enableMultiLinePasteWarning": "never",
+  "editor.wordWrap": "on",
+  "chat.editor.wordWrap": "on",
+  "liveServer.settings.fullReload": true,
+  "editor.minimap.enabled": false,
+  "editor.copyWithSyntaxHighlighting": false,
+  "files.trimTrailingWhitespace": true,
+  "security.workspace.trust.untrustedFiles": "open",
+  "editor.smoothScrolling": true,
+  "editor.cursorSmoothCaretAnimation": "on",
+  "workbench.list.smoothScrolling": true,
+  "terminal.integrated.smoothScrolling": true,
+  "workbench.editor.wrapTabs": true,
+  "[html]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "explorer.confirmDelete": false,
+  "terminal.integrated.fontLigatures.enabled": true,
+  "editor.fontLigatures": "'calt', 'zero', 'ss01', 'ss02', 'ss20'",
+  "github.copilot.nextEditSuggestions.enabled": true,
+  "github.copilot.enable": {
+    "*": true,
+    "plaintext": true,
+    "markdown": true,
+    "scminput": false,
+    "cpp": true,
+    "c": false,
+    "css": true,
+    "html": true,
+    "typescript": true,
+    "javascript": true
+  },
+  "github.copilot.advanced": {
+    "mcp.enabled": true
+  },
+  "chat.editing.confirmEditRequestRemoval": false,
+  "liveServer.settings.donotShowInfoMsg": true,
+  "git.confirmSync": false,
+  "git.autofetch": true,
+  "[css]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "workbench.editor.empty.hint": "hidden",
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "chat.mcp.autostart": "newAndOutdated",
+  "chat.todoListTool.enabled": true,
+  "chat.agent.showThinking": true,
+  "inlineChat.enableV2": true,
+  "inlineChat.notebookAgent": true,
+  "github.copilot.chat.codesearch.enabled": true,
+  "github.copilot.chat.agent.thinkingTool": true,
+  "github.copilot.chat.languageContext.fix.typescript.enabled": true,
+  "github.copilot.chat.languageContext.inline.typescript.enabled": true,
+  "github.copilot.chat.languageContext.typescript.enabled": true,
+  "github.copilot.chat.newWorkspace.useContext7": true,
+  "[dockercompose]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.autoIndent": "advanced",
+    "editor.defaultFormatter": "redhat.vscode-yaml"
+  },
+  "[github-actions-workflow]": {
+    "editor.defaultFormatter": "redhat.vscode-yaml"
+  },
+  "catppuccin-icons.hidesExplorerArrows": true,
+  "editor.fontWeight": "normal",
+  "catppuccin.accentColor": "blue",
+  "catppuccin.extraBordersEnabled": true,
+  "chat.agent.maxRequests": 100,
+  "github.copilot.chat.responsesApiReasoningEffort": "high",
+  "githubPullRequests.createOnPublishBranch": "never",
+  "json.schemaDownload.trustedDomains": {
+    "https://developer.microsoft.com/json-schemas/": true,
+    "https://json-schema.org/": true,
+    "https://json.schemastore.org/": true,
+    "https://mintlify.com": true,
+    "https://openapi.vercel.sh": true,
+    "https://raw.githubusercontent.com/": true,
+    "https://raw.githubusercontent.com/devcontainers/spec/": true,
+    "https://raw.githubusercontent.com/microsoft/vscode/": true,
+    "https://schemastore.azurewebsites.net/": true,
+    "https://ui.shadcn.com": true,
+    "https://www.schemastore.org/": true
+  },
+  "liveServer.settings.donotVerifyTags": true,
+  "workbench.iconTheme": "catppuccin-latte",
+  "terminal.integrated.stickyScroll.enabled": false,
+  "editor.guides.bracketPairs": true,
+  "editor.bracketPairColorization.independentColorPoolPerBracketType": true,
+  "docker.extension.enableComposeLanguageServer": false,
+  "[yaml]": {
+    "editor.defaultFormatter": "redhat.vscode-yaml"
+  },
+  "inlineChat.defaultModel": "Raptor mini (Preview) (copilot)",
+  "chat.planAgent.defaultModel": "GPT-5.3-Codex (copilot)",
+  "chat.tips.enabled": true,
+  "workbench.colorTheme": "Catppuccin Latte",
+  "window.autoDetectColorScheme": true,
+  "workbench.preferredLightColorTheme": "Catppuccin Latte",
+  "editor.tabSize": 2,
+  "js/ts.updateImportsOnFileMove.enabled": "always",
+  "editor.inlineSuggest.fontFamily": "",
+  "editor.codeLensFontFamily": "default",
+  "claudeCode.preferredLocation": "panel",
+  "[less]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "git.addAICoAuthor": "off",
+  "editor.semanticTokenColorCustomizations": {
+    "rules": {
+      "interface": {
+        "italic": true
+      },
+      "selfParameter": {
+        "italic": true
+      },
+      "keyword": {
+        "italic": true
+      }
+    }
+  },
+  "editor.tokenColorCustomizations": {
+    "textMateRules": [
+      {
+        "scope": [
+          "constant.language.undefined",
+          "constant.language.null",
+          "constant.language.nullptr",
+          "meta.type keyword.operator.expression.typeof",
+          "meta.type keyword.operator.expression.keyof",
+          "keyword.control",
+          "keyword.function",
+          "keyword.operator.new",
+          "keyword.operator.borrow.and.rust",
+          "storage.type",
+          "storage.modifier",
+          "variable.language.this",
+          "markup.italic"
+        ],
+        "settings": {
+          "fontStyle": "italic"
+        }
+      }
+    ]
+  },
+  "errorLens.codeLensEnabled": true,
+  "errorLens.fontStyleItalic": true,
+  "chat.viewSessions.orientation": "stacked",
+  "diffEditor.ignoreTrimWhitespace": true,
+  "workbench.experimental.modernUI": true,
+  "workbench.experimental.modernUIUppercaseViewHeaders": true,
+  "workbench.preferredDarkColorTheme": "Catppuccin Mocha",
+  "terminal.integrated.initialHint": false,
+  "pgsql.enableQueryHistoryCapture": false,
+  "workbench.sideBar.location": "right",
+  "update.showReleaseNotes": false,
+  "security.promptForLocalFileProtocolHandling": false,
+  "diffEditor.renderSideBySide": true,
+  "diffEditor.useInlineViewWhenSpaceIsLimited": true,
+  "workbench.activityBar.location": "top",
+  "workbench.startupEditor": "none",
+  "workbench.editorAssociations": {
+    "*.md": "vscode.markdown.preview.editor"
+  },
+  "terminal.integrated.defaultProfile.linux": "zsh"
+}

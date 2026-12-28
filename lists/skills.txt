@@ -1,0 +1,6 @@
+# Agent skills: <GitHub repo> <skill>
+emilkowalski/skill *
+GoogleChrome/modern-web-guidance modern-web-guidance
+greensock/gsap-skills *
+Leonxlnx/taste-skill design-taste-frontend
+starc007/ui-components beui

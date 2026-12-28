@@ -1,0 +1,4 @@
+# Global npm packages, installed into ~/.local
+pnpm
+@shopify/cli
+@open-pencil/mcp

@@ -1,0 +1,59 @@
+# Installed with apt by the packages step.
+
+# Shell and command line
+zsh
+zsh-autosuggestions
+zsh-syntax-highlighting
+starship
+bat
+eza
+fd-find
+fzf
+ripgrep
+jq
+git
+git-lfs
+gh
+wl-clipboard
+unzip
+
+# Build tools for native Node and Python modules
+build-essential
+pkg-config
+
+# Node and databases
+nodejs
+postgresql-18
+
+# Docker Engine, from Docker's repo
+docker-ce
+docker-ce-cli
+containerd.io
+docker-buildx-plugin
+docker-compose-plugin
+
+# Desktop apps
+firefox                       # Mozilla's deb, not the snap
+obs-studio
+claude-desktop
+gnome-tweaks
+gnome-shell-extension-manager
+
+# App store without snap
+flatpak
+gnome-software
+gnome-software-plugin-flatpak
+
+# Media codecs and Intel UHD 620 video decoding
+ffmpeg
+gstreamer1.0-libav
+gstreamer1.0-plugins-ugly
+intel-media-va-driver-non-free
+vainfo
+
+# ThinkPad T490s hardware
+fwupd
+fprintd
+libpam-fprintd
+thermald
+power-profiles-daemon

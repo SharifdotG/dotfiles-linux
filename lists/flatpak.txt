@@ -1,0 +1,2 @@
+# Flathub apps, only for things without a good deb.
+org.telegram.desktop

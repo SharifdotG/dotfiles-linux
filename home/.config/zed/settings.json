@@ -1,0 +1,111 @@
+{
+  "auto_install_extensions": {
+    "angular": true,
+    "angular-snippets": true,
+    "catppuccin": true,
+    "catppuccin-icons": true,
+    "csv": true,
+    "discord-presence": true,
+    "dockerfile": true,
+    "editorconfig": true,
+    "emmet": true,
+    "git-firefly": true,
+    "html": true,
+    "live-server": true,
+    "mermaid": true,
+    "rainbow-csv": true,
+    "scss": true,
+    "toml": true,
+    "xml": true
+  },
+  "base_keymap": "VSCode",
+  "theme": {
+    "mode": "system",
+    "light": "Catppuccin Latte",
+    "dark": "Catppuccin Mocha"
+  },
+  "icon_theme": "Catppuccin Latte",
+  "ui_font_family": ".SystemUIFont",
+  "ui_font_size": 16,
+  "buffer_font_family": "CaskaydiaCove NF",
+  "buffer_font_fallbacks": [
+    "CaskaydiaCove Nerd Font",
+    "monospace"
+  ],
+  "buffer_font_size": 12,
+  "tab_size": 2,
+  "soft_wrap": "editor_width",
+  "linked_edits": true,
+  "autosave": {
+    "after_delay": {
+      "milliseconds": 500
+    }
+  },
+  "cursor_animation": {
+    "enabled": true
+  },
+  "minimap": {
+    "show": "never"
+  },
+  "diff_view_style": "split",
+  "git_panel": {
+    "group_by": "none",
+    "tree_view": true
+  },
+  "project_panel": {
+    "auto_fold_dirs": false
+  },
+  "session": {
+    "trust_all_worktrees": true
+  },
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false
+  },
+  "edit_predictions": {
+    "provider": "copilot",
+    "allow_data_collection": "no"
+  },
+  "global_lsp_settings": {
+    "semantic_token_rules": [
+      {
+        "token_type": "interface",
+        "token_modifiers": [],
+        "style": [],
+        "font_style": "italic"
+      },
+      {
+        "token_type": "selfParameter",
+        "token_modifiers": [],
+        "style": [],
+        "font_style": "italic"
+      },
+      {
+        "token_type": "keyword",
+        "token_modifiers": [],
+        "style": [],
+        "font_style": "italic"
+      }
+    ]
+  },
+  "agent_servers": {
+    "claude-acp": {
+      "type": "registry",
+      "default_config_options": {
+        "model": "opus[1m]"
+      }
+    },
+    "codex-acp": {
+      "type": "registry"
+    },
+    "github-copilot-cli": {
+      "type": "registry"
+    },
+    "antigravity-acp": {
+      "type": "registry",
+      "default_config_options": {
+        "model": "gemini-3.8-flash-high"
+      }
+    }
+  }
+}

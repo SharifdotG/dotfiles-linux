@@ -1,0 +1,55 @@
+# Packages the debloat step purges. Globs are allowed; missing packages are ignored.
+# Snap itself is handled separately in steps/10-debloat.sh.
+#
+# NEVER add these. On 26.10 each one takes GNOME or ubuntu-desktop with it:
+#   libwhoopsie0, whoopsie-preferences, ubuntu-pro-client, ubuntu-advantage-desktop-daemon,
+#   update-notifier, update-manager, yelp, ubuntu-wallpapers
+# The script refuses such a removal anyway (see PROTECTED in lib/common.sh).
+
+# Telemetry and crash reporting
+ubuntu-insights
+ubuntu-report
+popularity-contest
+whoopsie
+kerneloops
+apport
+apport-gtk
+apport-core-dump-handler
+python3-apport
+
+# Server and debugging leftovers. kdump-tools also keeps memory reserved for crash dumps.
+cloud-init
+kdump-tools
+sysprof
+
+# Office: Google Docs is used instead
+libreoffice*
+python3-uno
+
+# Preinstalled apps with no use here
+rhythmbox*
+shotwell
+shotwell-common
+transmission-gtk
+transmission-common
+remmina*
+usb-creator-gtk
+gnome-initial-setup
+ubuntu-docs
+gnome-user-docs
+gamemode
+aisleriot
+gnome-mahjongg
+gnome-mines
+gnome-sudoku
+
+# Hardware this ThinkPad doesn't have: PCMCIA cards and braille displays
+pcmciautils
+brltty
+
+# Kept on purpose. Remove the '#' to purge them too.
+#deja-dup          # backups
+#simple-scan       # scanner
+#gnome-calendar
+#gnome-snapshot    # camera
+#showtime          # video player

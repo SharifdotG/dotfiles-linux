@@ -1,0 +1,32 @@
+# schema  key  value
+
+# Light theme with the blue accent, like the current setup
+org.gnome.desktop.interface color-scheme 'prefer-light'
+org.gnome.desktop.interface accent-color 'blue'
+org.gnome.desktop.interface gtk-theme 'Yaru-blue'
+org.gnome.desktop.interface icon-theme 'Yaru-blue'
+org.gnome.desktop.interface monospace-font-name 'CaskaydiaCove NF 11'
+org.gnome.desktop.interface show-battery-percentage true
+
+# Dock and desktop
+org.gnome.shell.extensions.dash-to-dock click-action 'minimize-or-previews'
+org.gnome.shell.extensions.dash-to-dock show-mounts false
+org.gnome.shell.extensions.ding show-home false
+
+# Privacy
+org.gnome.desktop.privacy report-technical-problems false
+org.gnome.desktop.privacy send-software-usage-stats false
+org.gnome.desktop.privacy remove-old-temp-files true
+org.gnome.desktop.privacy remove-old-trash-files true
+com.ubuntu.update-notifier notify-ubuntu-advantage-available false
+com.ubuntu.update-notifier show-livepatch-status-icon false
+
+# Ptyxis. Alt+1 to Alt+9 already switch tabs by default.
+org.gnome.Ptyxis interface-style 'system'
+org.gnome.Ptyxis use-system-font false
+org.gnome.Ptyxis font-name 'CaskaydiaCove NF 10'
+org.gnome.Ptyxis cursor-shape 'ibeam'
+org.gnome.Ptyxis audible-bell false
+org.gnome.Ptyxis default-columns 125
+org.gnome.Ptyxis default-rows 30
+org.gnome.Ptyxis restore-window-size false
