@@ -17,7 +17,6 @@ Installing Ubuntu over the whole disk erases **C: and D:**. They are two partiti
 ## Release what is tied to Windows
 
 - [ ] Sign out of Microsoft 365 and remove this device from your account.
-- [ ] Save the BitLocker recovery key if the disk is encrypted.
 - [ ] Install any waiting BIOS update from Lenovo Vantage. Linux can do this later too.
 
 ## Install Ubuntu 26.10
