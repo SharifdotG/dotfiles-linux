@@ -44,6 +44,9 @@ flatpak
 gnome-software
 gnome-software-plugin-flatpak
 
+# VS Code can't verify extension signatures with 26.10's OpenSSL 4, so give it version 3
+libssl3t64
+
 # Media codecs and Intel UHD 620 video decoding
 ffmpeg
 gstreamer1.0-libav

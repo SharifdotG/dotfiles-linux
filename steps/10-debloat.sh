@@ -69,7 +69,7 @@ fi
 # 5. Ubuntu Pro can't be uninstalled without losing the desktop, so switch off its news and background jobs.
 if have pro; then
   info "Silencing Ubuntu Pro"
-  run sudo pro config set apt_news false || warn "could not turn off Ubuntu Pro news"
+  run sudo pro config set apt_news=false || warn "could not turn off Ubuntu Pro news"
   for unit in apt-news.service esm-cache.service ua-timer.timer; do
     run sudo systemctl mask --now "$unit" || warn "could not mask $unit"
   done

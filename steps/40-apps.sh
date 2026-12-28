@@ -36,7 +36,8 @@ else warn "Antigravity's download link has changed; get the deb from https://ant
 
 # Pen ships as a 550 MB archive. Its sandbox helper must belong to root to start on Ubuntu.
 install_pen() {
-  local tmp; tmp="$(mktemp -d)"
+  # /tmp is in memory, which is no place for an archive this size.
+  local tmp; tmp="$(mktemp -d -p /var/tmp)"
   if fetch https://www.pen.dev/download/Pen-linux-x64.tar.gz "$tmp/pen.tar.gz" \
     && mkdir "$tmp/pen" && tar -xzf "$tmp/pen.tar.gz" -C "$tmp/pen" --strip-components=1 && [[ -x $tmp/pen/pen ]]; then
     sudo rm -rf /opt/pen

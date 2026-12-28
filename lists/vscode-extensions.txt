@@ -1,7 +1,6 @@
 # Look
 catppuccin.catppuccin-vsc
 catppuccin.catppuccin-vsc-icons
-sharifdotg.catppuccin-dark-pro
 ibm.output-colorizer
 kamikillerto.vscode-colorize
 usernamehw.errorlens

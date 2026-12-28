@@ -36,11 +36,18 @@ if [[ $(getent passwd "$USER" | cut -d: -f7) != */zsh ]]; then
   run sudo chsh -s /usr/bin/zsh "$USER"
 fi
 
+vscode_missing() {
+  comm -23 <(read_list vscode-extensions.txt | sort -fu) \
+    <(code-insiders --list-extensions 2>/dev/null | tr '[:upper:]' '[:lower:]' | sort -fu)
+}
 if have code-insiders; then
-  info "VS Code extensions"
-  installed="$(code-insiders --list-extensions 2>/dev/null | tr '[:upper:]' '[:lower:]' || true)"
-  while read -r ext; do
-    grep -qxiF "$ext" <<<"$installed" && continue
-    run code-insiders --install-extension "$ext" </dev/null >/dev/null || warn "VS Code extension $ext was not installed"
-  done < <(read_list vscode-extensions.txt)
+  mapfile -t missing < <(vscode_missing)
+  if ((${#missing[@]})); then
+    info "Installing ${#missing[@]} VS Code extensions"
+    run code-insiders "${missing[@]/#/--install-extension=}" </dev/null >/dev/null || true
+    if [[ $DRY_RUN != 1 ]]; then
+      mapfile -t missing < <(vscode_missing)
+      ((${#missing[@]} == 0)) || warn "VS Code extensions not installed: ${missing[*]}"
+    fi
+  fi
 fi

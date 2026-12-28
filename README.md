@@ -57,6 +57,8 @@ Every step can be run again safely, alone or together:
 
 A file that was already in your home folder is moved to `~/.local/state/dotfiles/backup-<date>`, never deleted.
 
+Settings that let coding agents run without asking (VS Code, Claude Code, Zed) are left out on purpose; turn them on by hand if you want them. My own [Catppuccin Dark Pro](https://github.com/SharifdotG/Catppuccin-Dark-Pro) theme isn't on the VS Code marketplace, so it is installed by hand too.
+
 This repo is public. Keep secrets and machine-only settings in `~/.zshrc.local` and `~/.gitconfig`.
 
 ## Keep it up to date
