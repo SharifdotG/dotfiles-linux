@@ -17,8 +17,22 @@
   "editor.fontFamily": "'CaskaydiaCove NF', 'CaskaydiaCove Nerd Font', 'Cascadia Mono', monospace",
   "files.autoSave": "afterDelay",
   "files.autoSaveDelay": 500,
+  "C_Cpp.default.compilerPath": "/usr/bin/g++",
+  "C_Cpp.default.cppStandard": "c++17",
+  "C_Cpp.default.cStandard": "c17",
   "C_Cpp.clang_format_fallbackStyle": "{BasedOnStyle: LLVM, IndentWidth: 4, TabWidth: 4}",
+  "[c]": {
+    "editor.tabSize": 4
+  },
+  "[cpp]": {
+    "editor.tabSize": 4
+  },
   "code-runner.runInTerminal": true,
+  "code-runner.saveFileBeforeRun": true,
+  "code-runner.executorMap": {
+    "c": "cprun $fullFileName",
+    "cpp": "cprun $fullFileName"
+  },
   "redhat.telemetry.enabled": false,
   "extensions.ignoreRecommendations": true,
   "editor.linkedEditing": true,

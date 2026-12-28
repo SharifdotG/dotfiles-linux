@@ -2,3 +2,4 @@
 *.bak
 .env
 .zshrc.local
+dotfiles-private/

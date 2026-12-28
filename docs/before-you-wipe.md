@@ -4,13 +4,13 @@ Installing Ubuntu over the whole disk erases **C: and D:**. They are two partiti
 
 ## Back up
 
-- [ ] **Code**: in every repo run `git status` and `git stash list`, then commit and push. Repos without a remote exist only on this laptop.
 - [ ] **Files git ignores**: `.env` files, local certificates, uploads.
 - [ ] **PostgreSQL**: `pg_dumpall -U postgres -p 5434 -f all-databases.sql`
 - [ ] **Docker volumes**: databases inside containers live there. Dump each one you need while Docker still runs.
 - [ ] **Personal folders**: Desktop, Documents, Downloads, Pictures, Videos, and anything OneDrive or Google Drive has not finished syncing.
-- [ ] **AI tools**: your own skills in `~/.claude/skills`, plus `~/.claude/projects` if you want old Claude Code sessions and memory. Sign in again on Linux instead of copying login files.
-- [ ] **API keys** for MCP servers and similar, into a password manager.
+- [ ] **Private skills and MCP servers**: put them in a `dotfiles-private` folder as the [README](../README.md#private-skills-and-mcp-servers) describes. It holds API keys, so keep it off public places.
+- [ ] **Claude Code history**: `~/.claude/projects`, if you want old sessions and memory. Sign in again on Linux instead of copying login files.
+- [ ] **Other API keys**, into a password manager.
 - [ ] **Browsers**: check that Chrome and Firefox sync are on and finished.
 - [ ] **Two-factor codes**: make sure none are only on this laptop.
 - [ ] **OBS**: export scenes and profiles from its menus.

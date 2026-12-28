@@ -34,6 +34,14 @@
   ],
   "buffer_font_size": 12,
   "tab_size": 2,
+  "languages": {
+    "C": {
+      "tab_size": 4
+    },
+    "C++": {
+      "tab_size": 4
+    }
+  },
   "soft_wrap": "editor_width",
   "linked_edits": true,
   "autosave": {
@@ -94,9 +102,6 @@
       "default_config_options": {
         "model": "opus[1m]"
       }
-    },
-    "codex-acp": {
-      "type": "registry"
     },
     "github-copilot-cli": {
       "type": "registry"

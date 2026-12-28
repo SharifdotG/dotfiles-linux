@@ -4,3 +4,5 @@ GoogleChrome/modern-web-guidance modern-web-guidance
 greensock/gsap-skills *
 Leonxlnx/taste-skill design-taste-frontend
 starc007/ui-components beui
+upstash/context7 context7-mcp
+vercel-labs/skills find-skills

@@ -1,0 +1,4 @@
+# Used by VS Code and Zed for C and C++ files that have no .clang-format closer to them.
+BasedOnStyle: LLVM
+IndentWidth: 4
+TabWidth: 4

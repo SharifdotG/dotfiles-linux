@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Compile and run one C or C++ file, for competitive programming.
+set -euo pipefail
+
+usage() {
+  cat <<'EOF'
+Usage: cprun [-d] file.cpp [arguments]
+
+  cprun a.cpp             type the input yourself
+  cprun a.cpp < in.txt    read the input from a file
+  cprun -d a.cpp          debug build: reports out-of-range access, overflow and bad memory use
+
+C++17 and C17 by default; for another version: CPP_STD=c++20 cprun a.cpp
+Programs are built in ~/.cache/cprun, so your folders stay clean.
+EOF
+}
+
+debug=0
+while getopts ':dh' opt; do
+  case "$opt" in
+    d) debug=1 ;;
+    h) usage; exit 0 ;;
+    *) usage >&2; exit 2 ;;
+  esac
+done
+shift $((OPTIND - 1))
+(($#)) || { usage >&2; exit 2; }
+
+src="$(realpath -- "$1")"
+shift
+[[ -f $src ]] || { echo "cprun: no such file: $src" >&2; exit 2; }
+
+case "$src" in
+  *.c) compile=(gcc "-std=${C_STD:-c17}") libs=(-lm) ;;
+  *.cpp | *.cc | *.cxx) compile=(g++ "-std=${CPP_STD:-c++17}") libs=() ;;
+  *) echo "cprun: not a C or C++ file: $src" >&2; exit 2 ;;
+esac
+compile+=(-Wall -Wextra -Wshadow)
+if ((debug)); then
+  compile+=(-g -O1 "-fsanitize=address,undefined" -fno-sanitize-recover=all -D_GLIBCXX_DEBUG)
+  suffix=.debug
+else
+  compile+=(-O2)
+  suffix=
+fi
+
+out="${XDG_CACHE_HOME:-$HOME/.cache}/cprun$src$suffix"
+mkdir -p "$(dirname "$out")"
+"${compile[@]}" -o "$out" "$src" "${libs[@]}"
+
+# Judges allow deep recursion; Linux stops at an 8 MB stack unless told otherwise.
+ulimit -s 262144 2>/dev/null || true
+
+status=0
+TIMEFORMAT='[%Rs]'
+time "$out" "$@" || status=$?
+((status == 0)) || echo "[exit code $status]" >&2
+exit "$status"

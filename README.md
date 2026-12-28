@@ -44,7 +44,7 @@ Every step can be run again safely, alone or together:
 | `link` | Links the config files, asks for your git name and email, makes zsh the default shell, installs VS Code extensions |
 | `desktop` | Light theme, blue accent, dock favourites, Ptyxis in Catppuccin Latte |
 | `laptop` | Firmware check, fingerprint login, 80% battery charge limit |
-| `ai` | Claude Code, Codex, agent skills and the Context7 MCP server |
+| `ai` | Claude Code, [agent skills](lists/skills.txt) and MCP servers for Claude Code, plus your private ones |
 
 ## Change things
 
@@ -53,13 +53,40 @@ Every step can be run again safely, alone or together:
 | Which packages are removed or installed | the files in [lists/](lists) |
 | Shell, prompt, git, VS Code and Zed settings | the files in [home/](home), linked into your home folder |
 | GNOME and terminal settings | [lists/gsettings.txt](lists/gsettings.txt), then `./install.sh desktop` |
-| Claude Code starting settings | [seed/](seed), copied once and never overwritten |
+| Claude Code settings and Antigravity MCP servers | [seed/](seed), copied once and never overwritten |
 
 A file that was already in your home folder is moved to `~/.local/state/dotfiles/backup-<date>`, never deleted.
 
 Settings that let coding agents run without asking (VS Code, Claude Code, Zed) are left out on purpose; turn them on by hand if you want them. My own [Catppuccin Dark Pro](https://github.com/SharifdotG/Catppuccin-Dark-Pro) theme isn't on the VS Code marketplace, so it is installed by hand too.
 
 This repo is public. Keep secrets and machine-only settings in `~/.zshrc.local` and `~/.gitconfig`.
+
+## C and C++
+
+GCC, gdb and clangd are installed for competitive programming. `cprun` compiles one file and runs it, with C++17 and all the useful warnings on:
+
+```bash
+cprun a.cpp                      # type the input yourself
+cprun a.cpp < in.txt             # read it from a file
+cprun -d a.cpp < in.txt          # debug build: finds out-of-range access and overflow
+CPP_STD=c++20 cprun a.cpp        # another C++ version
+```
+
+The Run button in VS Code (Ctrl+Alt+N) uses it too. It prints the run time, allows deep recursion like most judges, and keeps the built programs in `~/.cache/cprun` instead of next to your code.
+
+## Private skills and MCP servers
+
+MCP servers that need no key are in the repo: [Claude Code](lists/claude-mcp.json), [VS Code](home/.config/Code%20-%20Insiders/User/mcp.json) and [Antigravity](seed/.gemini/config/mcp_config.json). VS Code asks for the Context7 and Tavily keys the first time. Pen registers its own server when it starts.
+
+Anything with a key, and skills that aren't published anywhere, go in `~/dotfiles-private`, which never touches this repo:
+
+| In `~/dotfiles-private` | What the `ai` step does with it |
+| --- | --- |
+| `skills/<name>/SKILL.md` | Installs each skill for Claude Code, Antigravity, OpenCode and Copilot |
+| `claude-mcp.json` | Adds the servers in `{"mcpServers": {...}}` to Claude Code |
+| `antigravity-mcp.json` | Merges the same kind of list into Antigravity |
+
+Put the folder in place, then run `./install.sh ai`.
 
 ## Keep it up to date
 
