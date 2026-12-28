@@ -27,7 +27,7 @@ Installing Ubuntu over the whole disk erases **C: and D:**. They are two partiti
 3. Restart, press **F12** at the Lenovo logo and choose the USB stick. Secure Boot can stay on.
 4. Try the live session first: Wi-Fi, sound, camera and suspend.
 5. Choose the default (minimal) app selection, and tick the option for third-party drivers and media formats.
-6. Choose **Erase disk**, and turn on encryption since this is a laptop.
+6. Choose **Erase disk**.
 7. After the first login, follow the [README](../README.md).
 
 ## Afterwards
