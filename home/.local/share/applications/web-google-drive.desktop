@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Google Drive
+Exec=google-chrome-stable --app=https://drive.google.com/
+Icon=folder-remote
+Categories=Office;
+Terminal=false

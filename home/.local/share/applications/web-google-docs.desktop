@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Google Docs
+Exec=google-chrome-stable --app=https://docs.google.com/document/
+Icon=x-office-document
+Categories=Office;
+Terminal=false

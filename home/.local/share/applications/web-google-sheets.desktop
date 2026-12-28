@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Google Sheets
+Exec=google-chrome-stable --app=https://docs.google.com/spreadsheets/
+Icon=x-office-spreadsheet
+Categories=Office;
+Terminal=false

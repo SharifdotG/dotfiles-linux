@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Pen
+Exec=/opt/pen/pen %U
+Icon=applications-graphics
+Categories=Graphics;
+Terminal=false
