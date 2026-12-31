@@ -60,5 +60,4 @@ vainfo
 fwupd
 fprintd
 libpam-fprintd
-thermald
 power-profiles-daemon
