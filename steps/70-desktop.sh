@@ -33,7 +33,7 @@ fi
 
 # Pin whichever of these apps are installed, in this order.
 favs=()
-for pattern in 'google-chrome*' 'org.gnome.Nautilus' 'org.gnome.Ptyxis' 'code-insiders' 'dev.zed.Zed*' '*[Cc]laude*' 'org.telegram.desktop' 'vesktop'; do
+for pattern in 'google-chrome*' 'org.gnome.Nautilus' 'org.gnome.Ptyxis' 'com.microsoft.VSCodeInsiders' 'dev.zed.Zed*' '*[Cc]laude*' 'org.telegram.desktop' 'vesktop'; do
   for dir in "$HOME/.local/share/applications" /var/lib/flatpak/exports/share/applications /usr/share/applications; do
     match="$(compgen -G "$dir/$pattern.desktop" | grep -v url-handler | sort | head -n1 || true)"
     if [[ -n $match ]]; then favs+=("'$(basename "$match")'"); break; fi

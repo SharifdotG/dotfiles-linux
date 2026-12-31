@@ -4,7 +4,7 @@ Ubuntu 26.10 for one machine, my personal ThinkPad T490s: no snap, no telemetry,
 
 | Hardware | How it is set up |
 | --- | --- |
-| Intel Core i5-8365U, 16 GB RAM | Ubuntu's thermald and power profiles |
+| Intel Core i5-8365U, 16 GB RAM | GNOME's power profiles; the ThinkPad's firmware manages heat |
 | Intel UHD Graphics 620 | Intel's media driver, for hardware video decoding |
 | 1920x1080 display | GNOME 51 has fractional scaling built in; pick 125% in Settings > Displays |
 | Synaptics fingerprint reader (06cb:00bd) | Login and sudo by fingerprint |
