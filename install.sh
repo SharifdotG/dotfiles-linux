@@ -7,7 +7,7 @@ usage() {
 Usage: ./install.sh [options] [step...]
 
 With no step, every step runs in this order:
-$(for f in "$ROOT"/steps/*.sh; do printf '  %-10s %s\n' "$(basename "$f" .sh | cut -d- -f2-)" "$(sed -n '2s/^# //p' "$f")"; done)
+$(for f in "$ROOT"/steps/*.sh; do printf '  %-12s %s\n' "$(basename "$f" .sh | cut -d- -f2-)" "$(sed -n '2s/^# //p' "$f")"; done)
 
 Options:
   -n, --dry-run   show what would change, change nothing

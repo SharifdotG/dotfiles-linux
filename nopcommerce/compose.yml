@@ -1,0 +1,19 @@
+# SQL Server for stores that don't use PostgreSQL. Run it with: nop sql start
+name: nopcommerce
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: nop-sql
+    # This laptop only, not the whole Wi-Fi.
+    ports: ["127.0.0.1:14333:1433"]
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_MEMORY_LIMIT_MB: "2048"
+    env_file:
+      # Holds MSSQL_SA_PASSWORD. raw: a $ in the password is just a $.
+      - path: ${HOME}/.config/nopcommerce/mssql.env
+        format: raw
+    volumes: ["sql-data:/var/opt/mssql"]
+volumes:
+  sql-data:

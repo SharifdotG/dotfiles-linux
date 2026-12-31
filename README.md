@@ -40,6 +40,7 @@ cd ~/dotfiles-linux
 | `packages` | Upgrades the system and installs [lists/apt.txt](lists/apt.txt) |
 | `apps` | Chrome, VS Code Insiders, Zed Preview, Vesktop, OpenCode, Antigravity, Pen, Telegram (Flathub) and fonts |
 | `dev` | Docker without sudo, PostgreSQL 18 on port 5434, pnpm and Shopify CLI, Python 3.14 through uv |
+| `nopcommerce` | .NET 9 and 10 SDKs, file watch limits, SQL Server 2022 in Docker and the `nop` command |
 | `link` | Links the config files, asks for your git name and email, makes zsh the default shell, installs VS Code extensions |
 | `desktop` | Light theme, blue accent, dock favourites, Ptyxis in Catppuccin Latte |
 | `laptop` | Firmware check, fingerprint login, 80% battery charge limit |
@@ -49,7 +50,7 @@ cd ~/dotfiles-linux
 
 | To change | Edit |
 | --- | --- |
-| Which packages are removed or installed | the files in [lists/](lists) |
+| Which packages and .NET versions are removed or installed | the files in [lists/](lists) |
 | Shell, prompt, git, VS Code and Zed settings | the files in [home/](home), linked into your home folder |
 | GNOME and terminal settings | [lists/gsettings.txt](lists/gsettings.txt), then `./install.sh desktop` |
 | Claude Code settings and Antigravity MCP servers | [seed/](seed), copied once and never overwritten |
@@ -72,6 +73,17 @@ CPP_STD=c++20 cprun a.cpp        # another C++ version
 ```
 
 The Run button in VS Code (Ctrl+Alt+N) uses it too. It prints the run time, allows deep recursion like most judges, and keeps the built programs in `~/.cache/cprun` instead of next to your code.
+
+## nopCommerce
+
+Ready for 4.80, 4.90 and 5.00. `nop` builds, runs and cleans a checkout, and starts SQL Server:
+
+```bash
+nop run          # http://localhost:5000
+nop sql start    # only for stores on SQL Server
+```
+
+[docs/nopcommerce.md](docs/nopcommerce.md) has the rest, including how to move code and databases over from Windows.
 
 ## MCP servers
 
@@ -104,7 +116,7 @@ claude mcp add --scope user --transport http my-store https://store.example/mcp 
 
 ## Keep it up to date
 
-`update-all` updates apt, the vendor debs, Flatpak, npm tools, Python tools and agent skills. Pen is a large download, so update it separately with `UPDATE_PEN=1 ./install.sh apps`.
+`update-all` updates apt, the vendor debs, .NET, Flatpak, npm tools, Python tools and agent skills. Pen is a large download, so update it separately with `UPDATE_PEN=1 ./install.sh apps`.
 
 Ubuntu 26.10 is supported until July 2027, so plan on moving to 27.04 when it is out. After a release upgrade run `./install.sh debloat repos`, since the upgrade can bring packages back and switches off outside repos.
 

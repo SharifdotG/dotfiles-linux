@@ -1,0 +1,4 @@
+# .NET SDK channels, installed into ~/.dotnet by the nopcommerce step. Newest last.
+# 8.0 is only for nopCommerce 4.70 and older; 4.80 already builds with 9.
+9.0                           # nopCommerce 4.80 and 4.90
+10.0                          # nopCommerce 5.00

@@ -27,6 +27,11 @@ clangd                        # code intelligence in Zed; VS Code brings its own
 nodejs
 postgresql-18
 
+# .NET itself comes from the nopcommerce step; these are the libraries it needs
+libicu78
+libgssapi-krb5-2
+rsync                         # copies projects over from another PC
+
 # Docker Engine, from Docker's repo
 docker-ce
 docker-ce-cli
@@ -46,7 +51,7 @@ flatpak
 gnome-software
 gnome-software-plugin-flatpak
 
-# VS Code can't verify extension signatures with 26.10's OpenSSL 4, so give it version 3
+# VS Code and .NET look for OpenSSL 3; 26.10 comes with version 4
 libssl3t64
 
 # Media codecs and Intel UHD 620 video decoding

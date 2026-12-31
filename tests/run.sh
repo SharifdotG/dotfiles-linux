@@ -5,7 +5,8 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 fail=0
 check() { local name="$1"; shift; if out="$("$@" 2>&1)"; then echo "ok    $name"; else echo "FAIL  $name"; printf '%s\n' "$out" | sed 's/^/      /'; fail=1; fi; }
 
-check "shellcheck" shellcheck -x -S warning install.sh setup.sh lib/*.sh steps/*.sh tests/*.sh home/.local/bin/*
+check "shellcheck" shellcheck -x -S warning install.sh setup.sh lib/*.sh steps/*.sh tests/*.sh home/.local/bin/{cprun,update-all}
+check "nop" python3 -c 'import ast; ast.parse(open("home/.local/bin/nop").read())'
 check "zsh syntax" zsh -n home/.zshenv home/.zshrc
 while IFS= read -r -d '' f; do check "json $f" jq empty "$f"; done < <(find home seed etc -name '*.json' -print0)
 check "toml" python3 -c 'import tomllib; tomllib.load(open("home/.config/starship.toml","rb"))'

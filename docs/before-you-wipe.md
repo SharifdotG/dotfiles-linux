@@ -5,7 +5,7 @@ Installing Ubuntu over the whole disk erases **C: and D:**. They are two partiti
 ## Back up
 
 - [ ] **Files git ignores**: `.env` files, local certificates, uploads.
-- [ ] **PostgreSQL**: `pg_dumpall -U postgres -p 5434 -f all-databases.sql`
+- [ ] **PostgreSQL**: dump the roles and each database, as shown in [nopcommerce.md](nopcommerce.md#postgresql). One `pg_dumpall` file does not restore on Linux as it is.
 - [ ] **Docker volumes**: databases inside containers live there. Dump each one you need while Docker still runs.
 - [ ] **Personal folders**: Desktop, Documents, Downloads, Pictures, Videos, and anything OneDrive or Google Drive has not finished syncing.
 - [ ] **Claude Code history**: `~/.claude/projects`, if you want old sessions and memory. Sign in again on Linux instead of copying login files.
@@ -32,5 +32,5 @@ Installing Ubuntu over the whole disk erases **C: and D:**. They are two partiti
 ## Afterwards
 
 - **Google Drive**: Settings > Online Accounts > Google shows Drive in Files. For offline copies use the web app; Google has no Linux sync client.
-- **Restore PostgreSQL**: `sudo -u postgres psql -p 5434 -f /path/to/all-databases.sql`
+- **Restore databases**: see [nopcommerce.md](nopcommerce.md#bring-databases-over).
 - **Display size**: Settings > Displays > Scale. Windows was on 125%.

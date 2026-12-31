@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""Work on a nopCommerce checkout. Run it anywhere inside one.
+
+  nop setup                  fix Windows paths in an appsettings.json copied from Windows
+  nop build [dotnet args]    build the solution (or the filter, if one is in use)
+  nop run [--port N] [--no-build]
+                             build, then start the store on http://localhost:5000
+  nop clean                  delete every bin, obj and built plugin
+  nop filter NAME...         load only the core and plugins whose folder name contains NAME
+  nop filter --off           go back to the whole solution
+  nop sql start|stop|status|shell
+                             SQL Server 2022 on 127.0.0.1,14333
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+DOTFILES = Path(__file__).resolve().parents[3]
+CORE = [
+    "Libraries/Nop.Core/Nop.Core.csproj",
+    "Libraries/Nop.Data/Nop.Data.csproj",
+    "Libraries/Nop.Services/Nop.Services.csproj",
+    "Presentation/Nop.Web.Framework/Nop.Web.Framework.csproj",
+    "Presentation/Nop.Web/Nop.Web.csproj",
+]
+FILTER = "src/NopCommerce.Dev.slnf"
+
+
+def die(message):
+    sys.exit(f"nop: {message}")
+
+
+def checkout():
+    here = Path.cwd()
+    for folder in (here, *here.parents):
+        if (folder / "src/NopCommerce.sln").is_file():
+            return folder
+    die("this is not inside a nopCommerce checkout")
+
+
+def framework(root):
+    for name in ("src/Directory.Build.props", "src/Presentation/Nop.Web/Nop.Web.csproj"):
+        if (root / name).is_file():
+            found = re.search(r"<TargetFramework>(.+?)<", (root / name).read_text("utf-8-sig"))
+            if found:
+                return found[1]
+    die("could not find the target framework")
+
+
+def setup():
+    web = checkout() / "src/Presentation/Nop.Web"
+    settings = web / "App_Data/appsettings.json"
+    if not settings.is_file():
+        print("Nothing to fix: this checkout has no appsettings.json yet")
+        return
+    old = settings.read_bytes().decode("utf-8")
+    cache = json.dumps(str(web / "wwwroot/bundles"))
+    new = re.sub(r'("CacheDirectory":\s*)"[A-Za-z]:\\\\[^"]*"', lambda m: m[1] + cache, old)
+    if new == old:
+        print("Nothing to fix in appsettings.json")
+        return
+    settings.write_bytes(new.encode("utf-8"))
+    print("Pointed the bundle cache in appsettings.json at this checkout")
+
+
+def solution(root):
+    return root / FILTER if (root / FILTER).is_file() else root / "src/NopCommerce.sln"
+
+
+def build(args):
+    root = checkout()
+    # -nodeReuse:false gives the memory back when the build ends.
+    command = ["dotnet", "build", str(solution(root)), "-nodeReuse:false", "-m:4", "-v:m", *args]
+    code = subprocess.run(command, cwd=root).returncode
+    if code:
+        sys.exit(code)
+
+
+def run(args):
+    port = "5000"
+    if "--port" in args:
+        at = args.index("--port")
+        port = args[at + 1] if at + 1 < len(args) else ""
+        del args[at:at + 2]
+        if not port.isdigit():
+            die("--port needs a number")
+    skip = "--no-build" in args
+    if [a for a in args if a != "--no-build"]:
+        die("run takes only --port N and --no-build")
+    if not skip:
+        build([])
+    root = checkout()
+    os.chdir(root / "src/Presentation/Nop.Web")
+    os.environ.setdefault("ASPNETCORE_ENVIRONMENT", "Development")
+    os.environ["ASPNETCORE_URLS"] = f"http://localhost:{port}"
+    sys.stdout.flush()
+    os.execvp("dotnet", ["dotnet", f"bin/Debug/{framework(root)}/Nop.Web.dll"])
+
+
+def clean():
+    src = checkout() / "src"
+    doomed = {project.parent / name for depth in ("*/*.csproj", "*/*/*.csproj", "*/*/*/*.csproj")
+              for project in src.glob(depth) for name in ("bin", "obj")}
+    plugins = src / "Presentation/Nop.Web/Plugins"
+    if plugins.is_dir():
+        doomed |= {p for p in plugins.iterdir() if p.is_dir() and p.name != "Uploaded"}
+    doomed = [p for p in sorted(doomed) if p.is_dir()]
+    for path in doomed:
+        shutil.rmtree(path)
+    print(f"Deleted {len(doomed)} build folders")
+
+
+def make_filter(names):
+    root = checkout()
+    src = root / "src"
+    if names == ["--off"]:
+        (root / FILTER).unlink(missing_ok=True)
+        print("Using the whole solution")
+        return
+    if not names:
+        die("name at least one plugin, or use --off")
+    queue = []
+    for name in names:
+        found = [p for p in sorted((src / "Plugins").glob("*/*.csproj")) if name.lower() in p.parent.name.lower()]
+        if not found:
+            die(f"no plugin folder contains '{name}'")
+        queue += found
+    projects = list(CORE)
+    # Add the plugins that the chosen ones build against.
+    while queue:
+        project = queue.pop(0)
+        relative = project.relative_to(src).as_posix()
+        if relative in projects:
+            continue
+        projects.append(relative)
+        for reference in ET.parse(project).getroot().iter("ProjectReference"):
+            include = reference.get("Include", "").replace("\\", "/")
+            target = Path(os.path.normpath(project.parent / include))
+            if target.is_relative_to(src / "Plugins") and target.is_file():
+                queue.append(target)
+    # The names have to match the ones in the .sln, which uses backslashes.
+    content = {"solution": {"path": "NopCommerce.sln", "projects": [p.replace("/", "\\") for p in projects]}}
+    (root / FILTER).write_text(json.dumps(content, indent=2) + "\n", "utf-8")
+
+    # Hide the filter from git status without touching the shared .gitignore.
+    path = subprocess.run(["git", "rev-parse", "--git-path", "info/exclude"], cwd=root, capture_output=True, text=True)
+    if path.returncode == 0:
+        exclude = root / path.stdout.strip()
+        current = exclude.read_text("utf-8") if exclude.is_file() else ""
+        if FILTER not in current.splitlines():
+            exclude.parent.mkdir(parents=True, exist_ok=True)
+            exclude.write_text(current.rstrip("\n") + f"\n{FILTER}\n", "utf-8")
+    print(f"Using {len(projects)} projects:", *projects[len(CORE):], sep="\n  ")
+
+
+def sql(action):
+    compose = ["docker", "compose", "-f", str(DOTFILES / "nopcommerce/compose.yml")]
+    actions = {
+        "start": [*compose, "up", "-d"],
+        "stop": [*compose, "stop"],
+        "status": [*compose, "ps", "-a"],
+        "shell": ["docker", "exec", "-it", "nop-sql", "bash", "-c",
+                  'SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" exec /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa'],
+    }
+    if action not in actions:
+        die("use: nop sql start|stop|status|shell")
+    sys.exit(subprocess.run(actions[action]).returncode)
+
+
+def main():
+    command, args = (sys.argv[1] if len(sys.argv) > 1 else "help"), sys.argv[2:]
+    if command == "setup":
+        setup()
+    elif command == "build":
+        build(args)
+    elif command == "run":
+        run(args)
+    elif command == "clean":
+        clean()
+    elif command == "filter":
+        make_filter(args)
+    elif command == "sql":
+        sql(args[0] if args else "")
+    elif command in ("help", "-h", "--help"):
+        print(__doc__.strip())
+    else:
+        die(f"unknown command '{command}'; see: nop help")
+
+
+if __name__ == "__main__":
+    main()
